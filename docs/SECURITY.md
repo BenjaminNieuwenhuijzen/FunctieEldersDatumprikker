@@ -87,8 +87,9 @@ De beheerder ziet e-mailadressen in het aanwezigheidsoverzicht en kan duplicaten
 
 ## Tests
 
-`supabase/tests/quick_polls.sql`: 45 controles voor de losse prikker (dichte tabellen, tokens,
-gesloten prikker, maxima, rate limit, noodstop, retentie); lokaal geslaagd op Postgres 16.
+`supabase/tests/quick_polls.sql`: 48 controles voor de losse prikker (dichte tabellen, tokens,
+gesloten prikker, maxima, rate limit, noodstop, retentie).
 
-`supabase/tests/rls_negative.sql` (35) en `supabase/tests/votes.sql` (16) controles (anon, ingelogde gebruiker, onbevestigd adres,
-beheerder, noodstop, gesloten poll, functierechten). Laatste run: alle 35 geslaagd.
+`supabase/tests/rls_negative.sql` (40) en `supabase/tests/votes.sql` (14) controles (anon, ingelogde gebruiker, onbevestigd adres,
+beheerder, noodstop, gesloten poll, functierechten). Laatste run (14-12-2026, op het
+Supabase-project): alle drie de bestanden volledig geslaagd.

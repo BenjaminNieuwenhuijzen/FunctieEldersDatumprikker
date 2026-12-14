@@ -4,6 +4,10 @@ begin;
 create function pg_temp.t(name text, ok boolean) returns void language sql as $$
   select set_config('t.results', current_setting('t.results', true) || format('%s|%s;', name, coalesce(ok, false)), true) $$;
 grant execute on function pg_temp.t(text, boolean) to public;
+-- Reactie op naam (binnen één transactie is created_at gelijk, dus de volgorde ligt niet vast).
+create function pg_temp.resp(p jsonb, n text) returns jsonb language sql as $$
+  select e from jsonb_array_elements(p -> 'responses') e where e ->> 'name' = n $$;
+grant execute on function pg_temp.resp(jsonb, text) to public;
 select set_config('t.results', '', true);
 -- Eigen afzender-adres, zodat de test geen tellers van echte bezoekers raakt.
 select set_config('request.headers', '{"cf-connecting-ip":"192.0.2.10"}', true);
@@ -55,9 +59,9 @@ begin
   r2 := public.quick_poll_respond(slug, 'Bram', jsonb_build_object(o1, 'no'));
   p := public.quick_poll_get(slug);
   perform pg_temp.t('invullen: twee antwoorden met namen', jsonb_array_length(p -> 'responses') = 2
-    and p #>> '{responses,0,name}' = 'Anna' and p #>> '{responses,0,comment}' = 'Liever vroeg');
-  perform pg_temp.t('invullen: antwoorden per datum', p #>> array['responses','0','answers',o2] = 'maybe'
-    and p #>> array['responses','1','answers',o1] = 'no' and (p #> array['responses','1','answers']) ? o2 = false);
+    and pg_temp.resp(p, 'Anna') ->> 'comment' = 'Liever vroeg' and pg_temp.resp(p, 'Bram') is not null);
+  perform pg_temp.t('invullen: antwoorden per datum', pg_temp.resp(p, 'Anna') #>> array['answers',o2] = 'maybe'
+    and pg_temp.resp(p, 'Bram') #>> array['answers',o1] = 'no' and (pg_temp.resp(p, 'Bram') -> 'answers') ? o2 = false);
   perform pg_temp.t('invullen: bewerktoken teruggegeven', char_length(r1 ->> 'editToken') = 32);
 
   begin perform public.quick_poll_respond(slug, '', jsonb_build_object(o1, 'yes')); perform pg_temp.t('invullen: lege naam geweigerd', false);
@@ -75,8 +79,8 @@ begin
   perform public.quick_poll_respond(slug, 'Anna B', jsonb_build_object(o1, 'no'), null, (r1 ->> 'responseId')::uuid, r1 ->> 'editToken');
   p := public.quick_poll_get(slug);
   perform pg_temp.t('wijzigen: vervangt, telt niet dubbel', jsonb_array_length(p -> 'responses') = 2
-    and p #>> '{responses,0,name}' = 'Anna B' and p #>> array['responses','0','answers',o1] = 'no'
-    and (p #> array['responses','0','answers']) ? o2 = false);
+    and pg_temp.resp(p, 'Anna') is null and pg_temp.resp(p, 'Anna B') #>> array['answers',o1] = 'no'
+    and (pg_temp.resp(p, 'Anna B') -> 'answers') ? o2 = false);
   begin perform public.quick_poll_respond(slug, 'Hacker', jsonb_build_object(o1, 'yes'), null, (r1 ->> 'responseId')::uuid, r2 ->> 'editToken'); perform pg_temp.t('wijzigen: token van een ander geweigerd', false);
   exception when raise_exception then perform pg_temp.t('wijzigen: token van een ander geweigerd', sqlerrm = 'forbidden'); end;
   begin perform public.quick_poll_respond(slug, 'Hacker', jsonb_build_object(o1, 'yes'), null, (r1 ->> 'responseId')::uuid, null); perform pg_temp.t('wijzigen: zonder token geweigerd', false);

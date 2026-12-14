@@ -7,14 +7,14 @@ Productie: <https://benjaminnieuwenhuijzen.github.io/FunctieEldersDatumprikker/>
 
 ## Status
 
-| Onderdeel                                                         | Status                                    |
-| ----------------------------------------------------------------- | ----------------------------------------- |
-| Frontend, design system (`#/design`), responsive, lege/laadstaten | werkt                                     |
-| Database, RLS, publieke lees-RPC's, geschiedenis-tijdlijn         | werkt (35 beveiligingstests geslaagd)     |
-| Inloggen met e-mail (link of code), stemmen, wijzigen             | gebouwd; voor de groep na SMTP-setup      |
-| Beheer (etentjes, datums, restaurants, aanwezigheid, afronden)    | gebouwd; werkt zodra er een beheerder is  |
-| Ontdek: kaart, automatische suggesties (OSM), tips, 👍/👎         | werkt                                     |
-| Losse prikker (`#/prikker`): datums prikken zonder inloggen       | gebouwd; live na de migration (zie onder) |
+| Onderdeel                                                         | Status                                   |
+| ----------------------------------------------------------------- | ---------------------------------------- |
+| Frontend, design system (`#/design`), responsive, lege/laadstaten | werkt                                    |
+| Database, RLS, publieke lees-RPC's, geschiedenis-tijdlijn         | werkt (40 beveiligingstests geslaagd)    |
+| Inloggen met e-mail (link of code), stemmen, wijzigen             | gebouwd; voor de groep na SMTP-setup     |
+| Beheer (etentjes, datums, restaurants, aanwezigheid, afronden)    | gebouwd; werkt zodra er een beheerder is |
+| Ontdek: kaart, automatische suggesties (OSM), tips, 👍/👎         | werkt                                    |
+| Losse prikker (`#/prikker`): datums prikken zonder inloggen       | werkt (48 databasetests geslaagd)        |
 
 ## Losse prikker (zonder inloggen)
 
@@ -24,8 +24,8 @@ per datum Ja / Misschien / Nee. Iedereen met de link ziet wie wanneer kan; de be
 gemarkeerd. De organisator kan op zijn eigen apparaat (of via de beheerlink) een datum vastleggen,
 de prikker sluiten, reacties verwijderen en de prikker weggooien.
 
-Geen accounts: de browser onthoudt een token om het eigen antwoord later aan te passen. Vereist
-migration `20261214100000_quick_polls.sql` in Supabase (zie [Operations](docs/OPERATIONS.md) §2c).
+Geen accounts: de browser onthoudt een token om het eigen antwoord later aan te passen. Zie
+[Operations](docs/OPERATIONS.md) §2c en [Beveiliging](docs/SECURITY.md).
 
 ## Hoe het werkt (etentjes)
 

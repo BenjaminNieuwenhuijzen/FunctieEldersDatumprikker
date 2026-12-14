@@ -10,7 +10,7 @@ Legenda: ✅ klaar en getest · 🧪 gebouwd, nog niet end-to-end getest · ⏳ 
 ## Fase B — Echte datumprikker
 
 - ✅ Schema + RLS + RPC's in Supabase (migrations in `supabase/migrations/`)
-- ✅ 35 + 16 database-tests geslaagd (rls_negative.sql, votes.sql)
+- ✅ 40 + 14 database-tests geslaagd (rls_negative.sql, votes.sql)
 - ✅ Publieke pagina's lezen echte data (home, event, geschiedenis)
 - 🧪 Inloggen met e-mailcode → stemmen → wijzigen (⏳ SMTP via Gmail, zie OPERATIONS 1b)
 - 🧪 Beheer: etentjes, datums, restaurants, openen/sluiten, aanwezigheid, CSV, afronden,
@@ -28,8 +28,10 @@ Legenda: ✅ klaar en getest · 🧪 gebouwd, nog niet end-to-end getest · ⏳ 
 
 - ✅ Aanmaken met kalender, deellink, invullen met naam, overzicht met namen, beste datum,
   datum vastleggen, sluiten/heropenen, reacties en prikker verwijderen, beheerlink
-- ✅ 45 database-tests (`quick_polls.sql`) + browsertest van de hele stroom, lokaal geslaagd
-- ⏳ Migration `20261214100000_quick_polls.sql` toepassen op het Supabase-project (OPERATIONS 2c)
+- ✅ Migration `20261214100000_quick_polls.sql` toegepast op het Supabase-project (14-12-2026)
+- ✅ 48 database-tests (`quick_polls.sql`) geslaagd op het project; aanmaken → invullen → wijzigen →
+  datum kiezen → verwijderen ook via de publieke API getest; browsertest van de hele stroom lokaal
+- ⏳ Samenvoegen naar `main`, zodat GitHub Pages de nieuwe pagina's publiceert
 
 ## Fase D — Aanbevelingen · Fase E — Afwerking
 

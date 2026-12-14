@@ -98,10 +98,10 @@ Gedaan (12-10-2026): de vervallen Edge Functions `submit-vote` en `update-vote` 
 
 ## 2c. Losse prikker (`#/prikker`)
 
-- **Eenmalig:** pas migration `supabase/migrations/20261214100000_quick_polls.sql` toe (SQL Editor:
-  inhoud plakken en uitvoeren, of `supabase db push`). Alleen nieuwe tabellen en functies; bestaande
-  data wordt niet geraakt. Controleer daarna met `supabase/tests/quick_polls.sql` (elke rij
-  `ok = true`; het script rolt alles terug).
+- **Database:** migration `supabase/migrations/20261214100000_quick_polls.sql` is toegepast op
+  14-12-2026 (alleen nieuwe tabellen en functies). Controleren kan met
+  `supabase/tests/quick_polls.sql` in de SQL Editor (elke rij `ok = true`; het script rolt alles
+  terug).
 - **Gebruik:** iedereen kan op `#/prikker` een prikker maken en de link delen. Beheren gebeurt op de
   pagina van de prikker zelf, niet in `#/admin`.
 - **Organisator is zijn beheerlink kwijt** (ander apparaat, browsergegevens gewist): verwijderen kan
@@ -154,12 +154,12 @@ begrenst het aantal codes per e-mailadres en per uur.
 
 ## 8. Problemen oplossen
 
-| Symptoom                    | Oorzaak / oplossing                                                     |
-| --------------------------- | ----------------------------------------------------------------------- |
-| Geen mail met code          | SMTP niet ingesteld (1a/1b), spamfolder, of Auth-rate-limit bereikt.    |
-| Mail bevat link i.p.v. code | `{{ .Token }}` ontbreekt in de Magic Link-template (1b-2).              |
-| "Geen beheerrechten"        | Account staat niet in `public.admins` (1c).                             |
-| Poll niet zichtbaar         | Status is nog _Concept_; open de poll in beheer.                        |
-| Prikker: "Aanmaken mislukt" | Migration `quick_polls` nog niet toegepast (2c), of noodstop staat aan. |
-| Site toont oude versie      | GitHub Actions-run nog bezig of mislukt (tab _Actions_ in de repo).     |
-| Project gepauzeerd (Free)   | Supabase Dashboard → project → _Restore_.                               |
+| Symptoom                    | Oorzaak / oplossing                                                    |
+| --------------------------- | ---------------------------------------------------------------------- |
+| Geen mail met code          | SMTP niet ingesteld (1a/1b), spamfolder, of Auth-rate-limit bereikt.   |
+| Mail bevat link i.p.v. code | `{{ .Token }}` ontbreekt in de Magic Link-template (1b-2).             |
+| "Geen beheerrechten"        | Account staat niet in `public.admins` (1c).                            |
+| Poll niet zichtbaar         | Status is nog _Concept_; open de poll in beheer.                       |
+| Prikker: "Aanmaken mislukt" | Noodstop staat aan (3), of limiet bereikt: 10 nieuwe prikkers per uur. |
+| Site toont oude versie      | GitHub Actions-run nog bezig of mislukt (tab _Actions_ in de repo).    |
+| Project gepauzeerd (Free)   | Supabase Dashboard → project → _Restore_.                              |
