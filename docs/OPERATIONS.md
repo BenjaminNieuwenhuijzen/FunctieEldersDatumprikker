@@ -96,6 +96,18 @@ Gedaan (12-10-2026): de vervallen Edge Functions `submit-vote` en `update-vote` 
 - **Stemmen:** één 👍 of 👎 per ingelogde persoon per plek (`suggestion_votes`), aanpasbaar en in
   te trekken; los van de formele stemming voor een etentje.
 
+## 2c. Losse prikker (`#/prikker`)
+
+- **Database:** migration `supabase/migrations/20261214100000_quick_polls.sql` is toegepast op
+  14-12-2026 (alleen nieuwe tabellen en functies). Controleren kan met
+  `supabase/tests/quick_polls.sql` in de SQL Editor (elke rij `ok = true`; het script rolt alles
+  terug).
+- **Gebruik:** iedereen kan op `#/prikker` een prikker maken en de link delen. Beheren gebeurt op de
+  pagina van de prikker zelf, niet in `#/admin`.
+- **Organisator is zijn beheerlink kwijt** (ander apparaat, browsergegevens gewist): verwijderen kan
+  via SQL: `delete from public.quick_polls where slug = '<code uit de link>';`
+- **Overzicht:** `select slug, title, closed, created_at from public.quick_polls order by created_at desc;`
+
 ## 3. Noodstop bij spam
 
 `#/admin` → **Instellingen** → _Inzendingen uitzetten_. Lezen blijft werken. Of via SQL:
@@ -125,7 +137,8 @@ begrenst het aantal codes per e-mailadres en per uur.
 
 - Migrations staan in `supabase/migrations/` en zijn al toegepast op het project. Nieuwe wijziging:
   nieuw bestand met tijdstempel, toepassen via `supabase db push` (CLI) of de SQL Editor.
-- Beveiligingstests: voer `supabase/tests/rls_negative.sql` en `supabase/tests/votes.sql` uit in de SQL Editor. Elke rij moet
+- Beveiligingstests: voer `supabase/tests/rls_negative.sql`, `supabase/tests/votes.sql` en
+  `supabase/tests/quick_polls.sql` uit in de SQL Editor. Elke rij moet
   `ok = true` zijn; het script rolt alles terug.
 - Nieuwe databasefuncties krijgen standaard **geen** EXECUTE-rechten (zie migration
   `fix_function_grants`). Geef ze expliciet aan `authenticated` of `anon` als dat de bedoeling is,
@@ -141,11 +154,12 @@ begrenst het aantal codes per e-mailadres en per uur.
 
 ## 8. Problemen oplossen
 
-| Symptoom                    | Oorzaak / oplossing                                                  |
-| --------------------------- | -------------------------------------------------------------------- |
-| Geen mail met code          | SMTP niet ingesteld (1a/1b), spamfolder, of Auth-rate-limit bereikt. |
-| Mail bevat link i.p.v. code | `{{ .Token }}` ontbreekt in de Magic Link-template (1b-2).           |
-| "Geen beheerrechten"        | Account staat niet in `public.admins` (1c).                          |
-| Poll niet zichtbaar         | Status is nog _Concept_; open de poll in beheer.                     |
-| Site toont oude versie      | GitHub Actions-run nog bezig of mislukt (tab _Actions_ in de repo).  |
-| Project gepauzeerd (Free)   | Supabase Dashboard → project → _Restore_.                            |
+| Symptoom                    | Oorzaak / oplossing                                                    |
+| --------------------------- | ---------------------------------------------------------------------- |
+| Geen mail met code          | SMTP niet ingesteld (1a/1b), spamfolder, of Auth-rate-limit bereikt.   |
+| Mail bevat link i.p.v. code | `{{ .Token }}` ontbreekt in de Magic Link-template (1b-2).             |
+| "Geen beheerrechten"        | Account staat niet in `public.admins` (1c).                            |
+| Poll niet zichtbaar         | Status is nog _Concept_; open de poll in beheer.                       |
+| Prikker: "Aanmaken mislukt" | Noodstop staat aan (3), of limiet bereikt: 10 nieuwe prikkers per uur. |
+| Site toont oude versie      | GitHub Actions-run nog bezig of mislukt (tab _Actions_ in de repo).    |
+| Project gepauzeerd (Free)   | Supabase Dashboard → project → _Restore_.                              |

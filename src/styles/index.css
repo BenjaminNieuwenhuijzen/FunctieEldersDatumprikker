@@ -143,7 +143,8 @@
     display: flex;
     flex: 1;
   }
-  .answer span {
+  /* Alleen de knop zelf; het icoon erin is ook een span. */
+  .answer > span {
     display: flex;
     width: 100%;
     min-height: 2.75rem;
@@ -269,4 +270,34 @@
 /* OSM-tegels in donkere modus, passend bij de huisstijl. */
 .fe-dark-tiles {
   filter: invert(1) hue-rotate(185deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+
+/* Datumkiezer van de prikker: dagen als aan/uit-knoppen (minimaal 44px hoog). */
+.cal-day {
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.cal-day:hover:not([disabled]) {
+  border-color: var(--color-mist);
+}
+.cal-day[data-today] {
+  border-color: var(--color-line);
+}
+.cal-day[aria-pressed='true'] {
+  background: var(--color-coral);
+  border-color: var(--color-coral);
+  color: var(--color-night);
+  transform: scale(1.04);
+}
+.cal-day[disabled] {
+  color: var(--color-line);
+  cursor: not-allowed;
 }

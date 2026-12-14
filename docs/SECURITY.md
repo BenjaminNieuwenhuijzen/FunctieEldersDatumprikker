@@ -18,9 +18,35 @@ Publieke repo en publieke URL zijn prima. Open schrijfrechten en publieke persoo
 - **Beheer**: dezelfde e-maillogin; rechten uit tabel `admins`, afgedwongen met RLS-policies
   (`is_admin()`) en checks in `admin_list_participants` / `purge_vote_details`. De React-UI
   verbergt alleen knoppen; dat is geen beveiliging.
+- **Losse prikker** (`quick_poll_*`, zonder login): zie de eigen paragraaf hieronder.
 - **Ruwe tabellen**: RLS aan op alles; anon heeft er geen grants op; ingelogde niet-beheerders
   zien 0 rijen en kunnen niets wijzigen.
 - **Functierechten**: nieuwe functies krijgen standaard geen EXECUTE (ook niet voor PUBLIC).
+
+## Losse prikker (zonder login)
+
+Ander model dan de etentjes, omdat er geen accounts zijn:
+
+- **Lezen**: `quick_poll_get(slug)` geeft titel, datums, namen, opmerkingen en antwoorden aan
+  iedereen die de slug kent. De slug is 16 hex-tekens (64 bits willekeurig) en dus niet te raden;
+  er is geen lijst-RPC. **Namen zijn hier dus zichtbaar voor iedereen met de link** (dat staat bij
+  het formulier).
+- **Schrijven**: aanmaken en invullen kan iedereen met de link. Een bestaand antwoord wijzigen of
+  verwijderen vereist het bewerktoken van dat antwoord; sluiten, datum kiezen, andermans reactie
+  verwijderen en de prikker weggooien vereisen het beheertoken. Tokens zijn 122 bits willekeurig;
+  de database bewaart alleen de SHA-256-hash en geeft tokens nooit terug bij het lezen.
+- **Tokens in de browser**: `localStorage` (`fe.prikkers.v1`). De beheerlink
+  (`#/p/<slug>?beheer=<token>`) zet het token op een ander apparaat; de app haalt het daarna direct
+  uit de adresbalk. Het staat in het URL-fragment en gaat dus niet naar de server van GitHub Pages.
+- **Misbruik**: per afzender (IP-adres, alleen als MD5-hash in `rate_limits`, 2 dagen bewaard)
+  maximaal 10 nieuwe prikkers, 60 antwoorden en 120 beheeracties per uur; globaal maximaal 300
+  nieuwe prikkers per dag; per prikker maximaal 40 datums en 100 reacties; lengtelimieten op alle
+  tekstvelden. De noodstop (`submissions_enabled`) zet ook de prikker stil; lezen blijft werken.
+- **Retentie**: een prikker verdwijnt vanzelf 90 dagen na zijn laatste datum (opruiming loopt mee
+  bij het aanmaken van een nieuwe prikker), of direct als de organisator hem verwijdert.
+- **Eerlijke beperking**: zonder login kan iemand een naam invullen die niet de zijne is, of twee
+  keer reageren. De organisator kan reacties verwijderen. Wie zijn browsergegevens wist, kan zijn
+  eigen antwoord niet meer aanpassen.
 
 ## Secrets
 
@@ -61,5 +87,9 @@ De beheerder ziet e-mailadressen in het aanwezigheidsoverzicht en kan duplicaten
 
 ## Tests
 
-`supabase/tests/rls_negative.sql` (35) en `supabase/tests/votes.sql` (16) controles (anon, ingelogde gebruiker, onbevestigd adres,
-beheerder, noodstop, gesloten poll, functierechten). Laatste run: alle 35 geslaagd.
+`supabase/tests/quick_polls.sql`: 48 controles voor de losse prikker (dichte tabellen, tokens,
+gesloten prikker, maxima, rate limit, noodstop, retentie).
+
+`supabase/tests/rls_negative.sql` (40) en `supabase/tests/votes.sql` (14) controles (anon, ingelogde gebruiker, onbevestigd adres,
+beheerder, noodstop, gesloten poll, functierechten). Laatste run (14-12-2026, op het
+Supabase-project): alle drie de bestanden volledig geslaagd.
