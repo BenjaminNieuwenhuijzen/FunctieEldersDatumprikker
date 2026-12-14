@@ -187,14 +187,16 @@ begin
 end $$;
 reset role;
 
--- Anon mag uitsluitend deze publieke lees-RPC's uitvoeren (vangt vergeten grants bij nieuwe functies).
-select pg_temp.t('anon: alleen de publieke lees-RPC''s', (
+-- Anon mag uitsluitend deze publieke RPC's uitvoeren (vangt vergeten grants bij nieuwe functies):
+-- de lees-RPC's en de losse datumprikker (quick_poll_*, zie tests/quick_polls.sql).
+select pg_temp.t('anon: alleen de publieke RPC''s', (
   select coalesce(array_agg(p.proname::text order by p.proname), '{}') from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute'))
   = array['get_active_event','get_discover_meta','get_discover_places','get_public_event',
           'get_public_settings','get_public_suggestions','get_public_tally','get_public_visits',
-          'get_upcoming_venues','get_vote_tallies']);
+          'get_upcoming_venues','get_vote_tallies','quick_poll_create','quick_poll_delete',
+          'quick_poll_get','quick_poll_remove_response','quick_poll_respond','quick_poll_update']);
 
 select split_part(r, '|', 1) as test, split_part(r, '|', 2)::boolean as ok
 from unnest(string_to_array(trim(trailing ';' from current_setting('t.results')), ';')) as r;

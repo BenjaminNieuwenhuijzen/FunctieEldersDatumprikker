@@ -24,6 +24,13 @@ Legenda: ✅ klaar en getest · 🧪 gebouwd, nog niet end-to-end getest · ⏳ 
 - ✅ Automatische suggesties uit OpenStreetMap (dagelijks, pg_cron) + uitlegbare ranker
 - Optionele foto's (Supabase Storage) / Google Places (betaald, niet gekozen)
 
+## Losse prikker (zonder inloggen)
+
+- ✅ Aanmaken met kalender, deellink, invullen met naam, overzicht met namen, beste datum,
+  datum vastleggen, sluiten/heropenen, reacties en prikker verwijderen, beheerlink
+- ✅ 45 database-tests (`quick_polls.sql`) + browsertest van de hele stroom, lokaal geslaagd
+- ⏳ Migration `20261214100000_quick_polls.sql` toepassen op het Supabase-project (OPERATIONS 2c)
+
 ## Fase D — Aanbevelingen · Fase E — Afwerking
 
 Zie implementatieplan. Event-specifieke uitsluitingen (FoodExplore, Daebak, La Cubanita) staan al

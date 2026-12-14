@@ -6,9 +6,12 @@ import { Discover } from '../features/suggestions/Discover';
 import { History } from '../features/history/History';
 import { Admin } from '../features/admin/Admin';
 import { DesignSystem } from '../features/events/DesignSystem';
+import { NewPrikker } from '../features/prikker/NewPrikker';
+import { PrikkerPage } from '../features/prikker/PrikkerPage';
 
 const nav = [
   { to: '/', label: 'Home', end: true },
+  { to: '/prikker', label: 'Prikker' },
   { to: '/ontdek', label: 'Ontdek' },
   { to: '/geschiedenis', label: 'Geschiedenis' },
 ];
@@ -72,6 +75,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/event/:slug" element={<EventPage />} />
+        <Route path="/prikker" element={<NewPrikker />} />
+        <Route path="/p/:slug" element={<PrikkerPage />} />
         <Route path="/ontdek" element={<Discover />} />
         <Route path="/geschiedenis" element={<History />} />
         <Route path="/admin" element={<Admin />} />
@@ -80,7 +85,8 @@ export function App() {
       </Routes>
       <footer className="mx-auto mt-24 max-w-6xl border-t border-line px-5 py-8 text-sm text-mist">
         <p>
-          Functie Elders · geen cookies, geen tracking · namen en antwoorden zijn nooit publiek.{' '}
+          Functie Elders · geen cookies, geen tracking · bij etentjes zijn namen en antwoorden nooit
+          publiek; bij een losse prikker ziet iedereen met de link ze wel.{' '}
           <NavLink to="/design" className="underline underline-offset-4">
             Design
           </NavLink>

@@ -28,6 +28,23 @@ export function Home() {
         <RouteLine className="mt-10 w-full max-w-2xl" />
       </section>
 
+      <section aria-labelledby="prikker-h" className="pb-20">
+        <div className="flex flex-col gap-6 rounded-3xl border border-line bg-ink p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+          <div>
+            <p className="eyebrow">Zelf iets plannen</p>
+            <h2 id="prikker-h" className="mt-2 text-3xl">
+              Prik een datum met een groep
+            </h2>
+            <p className="mt-3 max-w-xl text-mist">
+              Kies datums, deel de link en zie wie wanneer kan. Zonder inloggen.
+            </p>
+          </div>
+          <Link to="/prikker" className="btn btn-primary shrink-0">
+            Nieuwe prikker
+          </Link>
+        </div>
+      </section>
+
       {state.status === 'loading' && <Loading />}
       {state.status === 'error' && <ErrorNote message={state.message} />}
       {state.status === 'ready' && (

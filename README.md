@@ -7,15 +7,27 @@ Productie: <https://benjaminnieuwenhuijzen.github.io/FunctieEldersDatumprikker/>
 
 ## Status
 
-| Onderdeel                                                         | Status                                   |
-| ----------------------------------------------------------------- | ---------------------------------------- |
-| Frontend, design system (`#/design`), responsive, lege/laadstaten | werkt                                    |
-| Database, RLS, publieke lees-RPC's, geschiedenis-tijdlijn         | werkt (35 beveiligingstests geslaagd)    |
-| Inloggen met e-mail (link of code), stemmen, wijzigen             | gebouwd; voor de groep na SMTP-setup     |
-| Beheer (etentjes, datums, restaurants, aanwezigheid, afronden)    | gebouwd; werkt zodra er een beheerder is |
-| Ontdek: kaart, automatische suggesties (OSM), tips, 👍/👎         | werkt                                    |
+| Onderdeel                                                         | Status                                    |
+| ----------------------------------------------------------------- | ----------------------------------------- |
+| Frontend, design system (`#/design`), responsive, lege/laadstaten | werkt                                     |
+| Database, RLS, publieke lees-RPC's, geschiedenis-tijdlijn         | werkt (35 beveiligingstests geslaagd)     |
+| Inloggen met e-mail (link of code), stemmen, wijzigen             | gebouwd; voor de groep na SMTP-setup      |
+| Beheer (etentjes, datums, restaurants, aanwezigheid, afronden)    | gebouwd; werkt zodra er een beheerder is  |
+| Ontdek: kaart, automatische suggesties (OSM), tips, 👍/👎         | werkt                                     |
+| Losse prikker (`#/prikker`): datums prikken zonder inloggen       | gebouwd; live na de migration (zie onder) |
 
-## Hoe het werkt
+## Losse prikker (zonder inloggen)
+
+Voor alles wat geen Functie Elders-etentje is: `#/prikker` → titel invullen, datums aantikken in de
+kalender, en je krijgt een deellink (`#/p/<code>`). Wie de link heeft, vult een naam in en kiest
+per datum Ja / Misschien / Nee. Iedereen met de link ziet wie wanneer kan; de beste datum is
+gemarkeerd. De organisator kan op zijn eigen apparaat (of via de beheerlink) een datum vastleggen,
+de prikker sluiten, reacties verwijderen en de prikker weggooien.
+
+Geen accounts: de browser onthoudt een token om het eigen antwoord later aan te passen. Vereist
+migration `20261214100000_quick_polls.sql` in Supabase (zie [Operations](docs/OPERATIONS.md) §2c).
+
+## Hoe het werkt (etentjes)
 
 - Deelnemers bevestigen hun e-mailadres met een eenmalige code (geen wachtwoord). Daarna kiezen
   ze per datum Ja / Misschien / Nee en een restaurant of "geen voorkeur". Eén stem per
