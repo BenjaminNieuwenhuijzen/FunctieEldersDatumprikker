@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../../lib/supabaseApi';
 import { describeDate } from '../../lib/format';
 import { EmptyState, RouteLine, VenueCard } from '../../components/ui';
+import { CalendarSticker, Rays, Sparkle, Squiggle } from '../../components/doodles';
 import { ErrorNote, Loading, useAsync } from '../../lib/useAsync';
 import { Timeline } from '../history/Timeline';
 
@@ -17,25 +18,36 @@ export function Home() {
 
   return (
     <main id="main" className="mx-auto max-w-6xl px-5">
-      <section className="reveal pb-16 pt-10 sm:pt-20">
+      <section className="reveal relative pb-16 pt-10 sm:pt-20">
+        <div className="pointer-events-none absolute right-2 top-10 hidden select-none md:block lg:right-10 lg:top-16">
+          <Squiggle className="absolute -left-60 top-24 w-64" />
+          <CalendarSticker className="wiggle relative h-44 w-44" />
+          <Sparkle className="absolute -left-12 -top-2 h-9 w-9" />
+          <Sparkle className="absolute -bottom-6 right-0 h-6 w-6" />
+        </div>
         <p className="eyebrow">Collega's en oud-collega's · regio Utrecht</p>
         <h1 className="h-display mt-5">
           Functie
           <br />
-          <span className="text-coral">Elders.</span>
+          <span className="relative inline-block text-coral">
+            Elders.
+            <Rays className="absolute -right-11 top-0 h-10 w-10 sm:-right-24 sm:top-3 sm:h-20 sm:w-20" />
+          </span>
         </h1>
-        <p className="mt-6 max-w-xl text-xl text-mist">De beste plannen ontstaan buiten kantoor.</p>
+        <p className="mt-6 max-w-xl text-xl text-muted">
+          De beste plannen ontstaan buiten kantoor.
+        </p>
         <RouteLine className="mt-10 w-full max-w-2xl" />
       </section>
 
       <section aria-labelledby="prikker-h" className="pb-20">
-        <div className="flex flex-col gap-6 rounded-3xl border border-line bg-ink p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+        <div className="flex flex-col gap-6 rounded-3xl border border-line bg-card shadow-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div>
             <p className="eyebrow">Zelf iets plannen</p>
             <h2 id="prikker-h" className="mt-2 text-3xl">
               Prik een datum met een groep
             </h2>
-            <p className="mt-3 max-w-xl text-mist">
+            <p className="mt-3 max-w-xl text-muted">
               Kies datums, deel de link en zie wie wanneer kan. Zonder inloggen.
             </p>
           </div>
@@ -56,13 +68,13 @@ export function Home() {
             </h2>
             <div className="mt-8">
               {state.data.event ? (
-                <div className="rounded-3xl border border-line bg-ink p-6 sm:p-10">
+                <div className="rounded-3xl border border-line bg-card shadow-card p-6 sm:p-10">
                   <h3 className="text-3xl">{state.data.event.title}</h3>
                   {state.data.event.datesOpen ? (
                     <>
-                      <p className="mt-3 text-mist">
+                      <p className="mt-3 text-muted">
                         Stap 2 van 2 · We gaan naar{' '}
-                        <strong className="text-paper">
+                        <strong className="text-navy">
                           {state.data.event.decidedVenue?.name ?? 'het gekozen restaurant'}
                         </strong>
                         . Geef door wanneer je kunt.
@@ -76,7 +88,7 @@ export function Home() {
                       </ul>
                     </>
                   ) : (
-                    <p className="mt-3 text-mist">
+                    <p className="mt-3 text-muted">
                       Stap 1 van 2 · Eerst kiezen we samen het restaurant. Daarna gaat de
                       datumprikker open.
                     </p>

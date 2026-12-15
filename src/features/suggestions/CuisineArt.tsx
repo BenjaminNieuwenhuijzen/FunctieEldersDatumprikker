@@ -6,8 +6,8 @@ import { cuisineFamily, type Family } from './cuisines';
  */
 const ART: Record<Family, { bg: string; ink: string; motif: (c: string) => React.ReactNode }> = {
   asian: {
-    bg: '#2a1a2e',
-    ink: '#ff8fa3',
+    bg: '#fbd3dc',
+    ink: '#b4315a',
     motif: (c) => (
       <>
         <path d="M30 62 h60 a30 22 0 0 1 -60 0z" fill={c} opacity=".9" />
@@ -16,20 +16,20 @@ const ART: Record<Family, { bg: string; ink: string; motif: (c: string) => React
     ),
   },
   italian: {
-    bg: '#2b2014',
-    ink: '#f2b84b',
+    bg: '#fce8a2',
+    ink: '#b8650a',
     motif: (c) => (
       <>
         <path d="M60 22 L90 78 Q60 90 30 78 Z" fill={c} opacity=".9" />
-        <circle cx="58" cy="55" r="5" fill="#0c1220" opacity=".5" />
-        <circle cx="70" cy="68" r="4" fill="#0c1220" opacity=".5" />
-        <circle cx="50" cy="70" r="4" fill="#0c1220" opacity=".5" />
+        <circle cx="58" cy="55" r="5" fill="#d93a1e" opacity=".85" />
+        <circle cx="70" cy="68" r="4" fill="#d93a1e" opacity=".85" />
+        <circle cx="50" cy="70" r="4" fill="#d93a1e" opacity=".85" />
       </>
     ),
   },
   shared: {
-    bg: '#14262a',
-    ink: '#5ed3c8',
+    bg: '#cfeeee',
+    ink: '#12727a',
     motif: (c) => (
       <>
         <circle cx="42" cy="48" r="14" fill="none" stroke={c} strokeWidth="4" />
@@ -39,8 +39,8 @@ const ART: Record<Family, { bg: string; ink: string; motif: (c: string) => React
     ),
   },
   grill: {
-    bg: '#2e1714',
-    ink: '#ff7a4d',
+    bg: '#ffe3d8',
+    ink: '#d93a1e',
     motif: (c) => (
       <path
         d="M60 20 C74 40 86 50 80 70 A20 20 0 0 1 40 70 C36 56 46 50 50 38 C54 50 60 52 60 20Z"
@@ -50,18 +50,18 @@ const ART: Record<Family, { bg: string; ink: string; motif: (c: string) => React
     ),
   },
   green: {
-    bg: '#15261b',
-    ink: '#5ed39b',
+    bg: '#cdefd6',
+    ink: '#177a43',
     motif: (c) => (
       <>
         <path d="M30 80 C30 40 70 24 92 26 C92 56 72 82 30 80Z" fill={c} opacity=".9" />
-        <path d="M34 78 L80 34" stroke="#0c1220" strokeWidth="3" opacity=".5" />
+        <path d="M34 78 L80 34" stroke="#ffffff" strokeWidth="3" opacity=".8" />
       </>
     ),
   },
   world: {
-    bg: '#1d1a2e',
-    ink: '#b4a2ff',
+    bg: '#e2dcff',
+    ink: '#5a45c2',
     motif: (c) => (
       <>
         <circle cx="60" cy="54" r="30" fill="none" stroke={c} strokeWidth="4" />
@@ -75,8 +75,8 @@ const ART: Record<Family, { bg: string; ink: string; motif: (c: string) => React
     ),
   },
   european: {
-    bg: '#1a2133',
-    ink: '#a3c4ff',
+    bg: '#d9e6ff',
+    ink: '#2c56b0',
     motif: (c) => (
       <>
         <path
@@ -97,8 +97,8 @@ const ART: Record<Family, { bg: string; ink: string; motif: (c: string) => React
     ),
   },
   quick: {
-    bg: '#222',
-    ink: '#d9d9d9',
+    bg: '#efe7d6',
+    ink: '#6b6250',
     motif: (c) => <circle cx="60" cy="54" r="24" fill={c} opacity=".7" />,
   },
 };
@@ -118,14 +118,14 @@ export function CuisineArt({ name, cuisine }: { name: string; cuisine?: string }
       focusable="false"
     >
       <rect width="120" height="120" fill={a.bg} />
-      <circle cx="60" cy="56" r="44" fill="#0c1220" opacity=".35" />
+      <circle cx="60" cy="56" r="44" fill="#ffffff" opacity=".65" />
       {a.motif(a.ink)}
       <text
         x="104"
         y="108"
         textAnchor="end"
-        fontFamily="Bricolage Grotesque Variable, sans-serif"
-        fontWeight="800"
+        fontFamily="Fredoka Variable, sans-serif"
+        fontWeight="700"
         fontSize="30"
         fill={a.ink}
       >

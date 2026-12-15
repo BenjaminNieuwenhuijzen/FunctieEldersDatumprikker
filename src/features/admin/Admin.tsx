@@ -15,10 +15,10 @@ function AdminGate({ email }: { email: string }) {
   if (check.status === 'error') return <ErrorNote message={check.message} />;
   if (!check.data)
     return (
-      <div className="rounded-3xl border border-line bg-ink p-6 sm:p-10">
+      <div className="rounded-3xl border border-line bg-card shadow-card p-6 sm:p-10">
         <h2 className="text-3xl">Geen beheerrechten</h2>
-        <p className="mt-3 max-w-xl text-mist">
-          Je bent ingelogd als <strong className="text-paper">{email}</strong>, maar dit account is
+        <p className="mt-3 max-w-xl text-muted">
+          Je bent ingelogd als <strong className="text-navy">{email}</strong>, maar dit account is
           geen beheerder. Een bestaande beheerder kan je toevoegen (zie docs/OPERATIONS.md).
         </p>
         <button type="button" className="btn mt-6" onClick={() => void signOut()}>

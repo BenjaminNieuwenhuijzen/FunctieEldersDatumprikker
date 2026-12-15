@@ -50,10 +50,10 @@ export function EventsAdmin() {
                 type="button"
                 onClick={() => setSelected(e.id)}
                 aria-current={e.id === selected}
-                className={`w-full rounded-2xl border p-4 text-left ${e.id === selected ? 'border-coral bg-ink' : 'border-line hover:border-mist'}`}
+                className={`w-full rounded-2xl border p-4 text-left ${e.id === selected ? 'border-coral bg-card shadow-card' : 'border-line hover:border-muted'}`}
               >
-                <span className="block font-semibold">{e.title}</span>
-                <span className="text-sm text-mist">{STATUS_LABEL[e.status]}</span>
+                <span className="block font-bold">{e.title}</span>
+                <span className="text-sm text-muted">{STATUS_LABEL[e.status]}</span>
               </button>
             </li>
           ))}
@@ -80,7 +80,7 @@ export function EventsAdmin() {
         {current ? (
           <EventEditor key={current.id} event={current} onChanged={reload} />
         ) : (
-          <p className="text-mist">Kies links een etentje om te beheren.</p>
+          <p className="text-muted">Kies links een etentje om te beheren.</p>
         )}
       </section>
     </div>

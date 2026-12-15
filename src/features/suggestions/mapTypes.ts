@@ -12,8 +12,8 @@ export interface MapPoint {
 }
 
 export const KIND_STYLE: Record<PointKind, { color: string; label: string }> = {
-  group: { color: '#5ed39b', label: 'Suggestie van de groep' },
-  auto: { color: '#ff5a4d', label: 'Automatische suggestie' },
-  candidate: { color: '#f2b84b', label: 'Kandidaat volgend etentje' },
-  visited: { color: '#a3acc2', label: 'Al bezocht' },
+  group: { color: '#2fa862', label: 'Suggestie van de groep' },
+  auto: { color: '#d93a1e', label: 'Automatische suggestie' },
+  candidate: { color: '#e9b21c', label: 'Kandidaat volgend etentje' },
+  visited: { color: '#8a93ab', label: 'Al bezocht' },
 };

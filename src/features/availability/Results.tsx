@@ -7,7 +7,7 @@ export function Results({ event, tally }: { event: PollEvent; tally: PublicTally
   const maxDate = Math.max(1, tally.participantCount);
   const maxVenue = Math.max(1, ...Object.values(tally.venues));
   const counter = (
-    <p className="mt-2 text-mist" aria-live="polite">
+    <p className="mt-2 text-muted" aria-live="polite">
       {tally.participantCount === 0
         ? 'Nog niemand heeft gestemd.'
         : `${tally.participantCount} ${tally.participantCount === 1 ? 'deelnemer heeft' : 'deelnemers hebben'} gestemd.`}
@@ -34,7 +34,7 @@ export function Results({ event, tally }: { event: PollEvent; tally: PublicTally
           label="Geen voorkeur"
           value={tally.venues.none ?? 0}
           max={maxVenue}
-          tone="mist"
+          tone="muted"
         />
       </div>
     </div>
@@ -46,7 +46,7 @@ export function Results({ event, tally }: { event: PollEvent; tally: PublicTally
         {venues}
         <div className="rounded-3xl border border-dashed border-line p-6">
           <h3 className="text-2xl">Beschikbaarheid</h3>
-          <p className="mt-2 text-mist">
+          <p className="mt-2 text-muted">
             Volgt zodra het restaurant gekozen is en de datumprikker opengaat.
           </p>
         </div>

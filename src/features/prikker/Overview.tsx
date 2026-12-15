@@ -4,10 +4,10 @@ import { bestOptionIds, summarize, type OptionSummary } from './summary';
 import type { QuickPoll } from './types';
 
 const MARK: Record<Answer | 'none', { icon: string; label: string; cls: string }> = {
-  yes: { icon: '✓', label: 'Ja', cls: 'text-yes' },
-  maybe: { icon: '?', label: 'Misschien', cls: 'text-maybe' },
-  no: { icon: '✗', label: 'Nee', cls: 'text-no' },
-  none: { icon: '–', label: 'Niet ingevuld', cls: 'text-mist' },
+  yes: { icon: '✓', label: 'Ja', cls: 'text-yes-ink' },
+  maybe: { icon: '?', label: 'Misschien', cls: 'text-maybe-ink' },
+  no: { icon: '✗', label: 'Nee', cls: 'text-no-ink' },
+  none: { icon: '–', label: 'Niet ingevuld', cls: 'text-muted' },
 };
 
 const GROUPS = [
@@ -34,8 +34,8 @@ function DateCard({
   const p = formatDateParts(s.option.localDate);
   return (
     <li
-      className={`flex flex-col rounded-2xl border bg-ink p-4 sm:p-5 ${
-        chosen ? 'border-coral' : best ? 'border-yes/70' : 'border-line'
+      className={`flex flex-col rounded-2xl border bg-card shadow-card p-4 sm:p-5 ${
+        chosen ? 'border-coral' : best ? 'border-yes' : 'border-line'
       }`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -43,17 +43,19 @@ function DateCard({
           <span className="font-display text-4xl font-extrabold">{p.day}</span>
           <span>
             {capFirst(p.weekday)}{' '}
-            <span className="text-mist">
+            <span className="text-muted">
               {p.month}
               {s.option.startTime ? ` · ${s.option.startTime}` : ''}
             </span>
           </span>
         </h3>
         {chosen ? (
-          <span className="chip shrink-0 whitespace-nowrap border-coral text-coral">Gekozen</span>
+          <span className="chip shrink-0 whitespace-nowrap border-coral text-coral-deep">
+            Gekozen
+          </span>
         ) : (
           best && (
-            <span className="chip shrink-0 whitespace-nowrap border-yes/70 text-yes">
+            <span className="chip shrink-0 whitespace-nowrap border-yes text-yes-ink">
               Beste optie
             </span>
           )
@@ -61,7 +63,7 @@ function DateCard({
       </div>
 
       {total > 0 && (
-        <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-raised" aria-hidden="true">
+        <div className="mt-4 flex h-3 overflow-hidden rounded-full bg-wash" aria-hidden="true">
           {GROUPS.map((g) => (
             <div
               key={g.key}
@@ -79,7 +81,7 @@ function DateCard({
               <span aria-hidden="true">{MARK[g.key].icon}</span> {MARK[g.key].label}{' '}
               <span className="tabular-nums">{s[g.key].length}</span>
             </dt>
-            <dd className="text-mist">{s[g.key].join(', ') || '–'}</dd>
+            <dd className="text-muted">{s[g.key].join(', ') || '–'}</dd>
           </div>
         ))}
       </dl>
@@ -148,7 +150,7 @@ export function Overview({
       {total > 0 && (
         <div>
           <h3 className="text-2xl">
-            Reacties <span className="text-mist">({total})</span>
+            Reacties <span className="text-muted">({total})</span>
           </h3>
 
           {/* Mobiel: lijst met namen en opmerkingen. */}
@@ -156,14 +158,14 @@ export function Overview({
             {poll.responses.map((r) => (
               <li
                 key={r.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-ink px-4 py-3"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card shadow-card px-4 py-3"
               >
                 <div className="min-w-0">
                   <p className="font-semibold">
                     {r.name}
                     {r.id === myResponseId && <span className="chip ml-2">jij</span>}
                   </p>
-                  {r.comment && <p className="text-sm text-mist">{r.comment}</p>}
+                  {r.comment && <p className="text-sm text-muted">{r.comment}</p>}
                 </div>
                 {removeButton(r.id, r.name)}
               </li>
@@ -171,10 +173,10 @@ export function Overview({
           </ul>
 
           {/* Vanaf md: het vertrouwde raster van namen × datums. */}
-          <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-line md:block">
+          <div className="mt-4 hidden overflow-x-auto rounded-2xl border border-line bg-card shadow-card md:block">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-ink text-left">
+                <tr className="bg-wash text-left">
                   <th scope="col" className="px-4 py-3 font-semibold">
                     Naam
                   </th>
@@ -184,15 +186,15 @@ export function Overview({
                       scope="col"
                       className={`px-3 py-3 text-center font-semibold ${
                         poll.chosenOptionId === o.id
-                          ? 'text-coral'
+                          ? 'text-coral-deep'
                           : best.has(o.id)
-                            ? 'text-yes'
+                            ? 'text-yes-ink'
                             : ''
                       }`}
                     >
                       {formatDateParts(o.localDate).short}
                       {o.startTime && (
-                        <span className="block font-normal text-mist">{o.startTime}</span>
+                        <span className="block font-normal text-muted">{o.startTime}</span>
                       )}
                     </th>
                   ))}
@@ -210,7 +212,7 @@ export function Overview({
                       {r.name}
                       {r.id === myResponseId && <span className="chip ml-2 font-normal">jij</span>}
                       {r.comment && (
-                        <span className="block font-normal text-mist">{r.comment}</span>
+                        <span className="block font-normal text-muted">{r.comment}</span>
                       )}
                     </th>
                     {poll.options.map((o) => {
@@ -232,18 +234,18 @@ export function Overview({
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t border-line bg-ink">
+                <tr className="border-t border-line bg-wash">
                   <th scope="row" className="px-4 py-3 text-left font-semibold">
                     Kunnen
                   </th>
                   {summaries.map((s) => (
                     <td key={s.option.id} className="px-3 py-3 text-center tabular-nums">
-                      <span className="font-bold text-yes">
+                      <span className="font-bold text-yes-ink">
                         {s.yes.length}
                         <span className="sr-only"> ja</span>
                       </span>
                       {s.maybe.length > 0 && (
-                        <span className="text-maybe">
+                        <span className="text-maybe-ink">
                           {' '}
                           +{s.maybe.length}
                           <span aria-hidden="true">?</span>

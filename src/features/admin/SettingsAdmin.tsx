@@ -13,9 +13,9 @@ export function SettingsAdmin() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-3xl border border-line bg-ink p-5 sm:p-8">
+      <section className="rounded-3xl border border-line bg-card shadow-card p-5 sm:p-8">
         <h2 className="text-2xl">Noodstop</h2>
-        <p className="mt-2 max-w-2xl text-mist">
+        <p className="mt-2 max-w-2xl text-muted">
           Zet alle publieke inzendingen (stemmen, wijzigingen, ideeën) direct uit, bijvoorbeeld bij
           spam. Lezen blijft werken.
         </p>
@@ -25,7 +25,7 @@ export function SettingsAdmin() {
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <p>
               Inzendingen staan{' '}
-              <strong className={enabled.data ? 'text-yes' : 'text-coral'}>
+              <strong className={enabled.data ? 'text-yes-ink' : 'text-coral-deep'}>
                 {enabled.data ? 'aan' : 'uit'}
               </strong>
               .
@@ -48,9 +48,9 @@ export function SettingsAdmin() {
         <ActionError error={toggle.error} />
       </section>
 
-      <section className="rounded-3xl border border-line bg-ink p-5 sm:p-8">
+      <section className="rounded-3xl border border-line bg-card shadow-card p-5 sm:p-8">
         <h2 className="text-2xl">Persoonsgegevens opschonen</h2>
-        <p className="mt-2 max-w-2xl text-mist">
+        <p className="mt-2 max-w-2xl text-muted">
           Verwijdert namen en stemdetails van afgeronde etentjes die langer dan het gekozen aantal
           dagen geleden zijn afgerond, plus e-mailaccounts die nergens meer aan gekoppeld zijn.
           Bezoekhistorie (restaurant + datum) blijft bestaan.

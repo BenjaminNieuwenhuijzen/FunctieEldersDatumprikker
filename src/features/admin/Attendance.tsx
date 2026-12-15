@@ -6,9 +6,9 @@ import { ActionError, useAction } from './AdminDashboard';
 import { adminApi, type AdminDateOption, type AdminParticipant, type AdminVenue } from './adminApi';
 
 const MARK: Record<Answer, { icon: string; label: string; cls: string }> = {
-  yes: { icon: '✓', label: 'Ja', cls: 'text-yes' },
-  maybe: { icon: '?', label: 'Misschien', cls: 'text-maybe' },
-  no: { icon: '✕', label: 'Nee', cls: 'text-no' },
+  yes: { icon: '✓', label: 'Ja', cls: 'text-yes-ink' },
+  maybe: { icon: '?', label: 'Misschien', cls: 'text-maybe-ink' },
+  no: { icon: '✕', label: 'Nee', cls: 'text-no-ink' },
 };
 
 function toCsv(rows: AdminParticipant[], dates: AdminDateOption[], venues: AdminVenue[]): string {
@@ -53,7 +53,7 @@ export function Attendance({
   if (people.status === 'loading') return <Loading />;
   if (people.status === 'error') return <ErrorNote message={people.message} />;
   const rows = people.data;
-  if (rows.length === 0) return <p className="text-mist">Nog geen stemmen.</p>;
+  if (rows.length === 0) return <p className="text-muted">Nog geen stemmen.</p>;
 
   const venueName = (id: string | null) =>
     id === 'none' || !id ? 'Geen voorkeur' : (venues.find((v) => v.id === id)?.name ?? '—');
@@ -100,7 +100,7 @@ export function Attendance({
               <tr key={p.id} className="border-b border-line/60">
                 <th scope="row" className="py-2 pr-4 font-normal">
                   <span className="font-semibold">{p.displayName}</span>
-                  <span className="block text-xs text-mist">{p.email}</span>
+                  <span className="block text-xs text-muted">{p.email}</span>
                 </th>
                 {dates.map((d) => {
                   const a = p.availability[d.id];
@@ -112,7 +112,7 @@ export function Attendance({
                           <span className="sr-only">{MARK[a].label}</span>
                         </span>
                       ) : (
-                        <span className="text-mist" aria-label="geen antwoord">
+                        <span className="text-muted" aria-label="geen antwoord">
                           ·
                         </span>
                       )}
@@ -123,7 +123,7 @@ export function Attendance({
                 <td className="py-2 text-right">
                   <button
                     type="button"
-                    className="text-mist underline underline-offset-4 hover:text-coral"
+                    className="text-muted underline underline-offset-4 hover:text-coral-deep"
                     disabled={busy}
                     onClick={() => {
                       if (window.confirm(`Stem van ${p.displayName} verwijderen?`))
@@ -141,7 +141,7 @@ export function Attendance({
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row" className="py-2 pr-4 text-mist">
+              <th scope="row" className="py-2 pr-4 text-muted">
                 Ja / misschien
               </th>
               {totals.map((t) => (

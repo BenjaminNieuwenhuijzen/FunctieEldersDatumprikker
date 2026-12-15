@@ -34,7 +34,7 @@ export function LockedDates() {
       className="relative overflow-hidden rounded-2xl border border-dashed border-line p-5 sm:p-6"
     >
       <div className="flex items-start gap-4">
-        <svg viewBox="0 0 24 24" className="mt-1 h-7 w-7 shrink-0 text-mist" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="mt-1 h-7 w-7 shrink-0 text-muted" aria-hidden="true">
           <rect
             x="4"
             y="10"
@@ -51,7 +51,7 @@ export function LockedDates() {
           <h3 id="locked-h" className="text-xl">
             Datumprikker zit nog op slot
           </h3>
-          <p className="mt-1 text-mist">
+          <p className="mt-1 text-muted">
             Eerst kiezen we samen het restaurant. Zodra dat vaststaat, gaat de datumprikker open en
             kun je hier aangeven wanneer je kunt.
           </p>
@@ -113,8 +113,13 @@ export function VoteForm({ event, onSubmit, onSaved, initial, defaultName = '' }
 
   if (status === 'done') {
     return (
-      <div className="reveal rounded-3xl border border-yes/60 bg-ink p-6 sm:p-10" role="status">
-        <p className="eyebrow text-yes">{editing ? 'Wijziging opgeslagen' : 'Stem ontvangen'}</p>
+      <div
+        className="reveal rounded-3xl border border-yes bg-card shadow-card p-6 sm:p-10"
+        role="status"
+      >
+        <p className="eyebrow text-yes-ink">
+          {editing ? 'Wijziging opgeslagen' : 'Stem ontvangen'}
+        </p>
         <h3 className="h-section mt-2">Bedankt, {name.trim()}.</h3>
         <p className="mt-4 max-w-xl">
           {datesPhase
@@ -164,7 +169,7 @@ export function VoteForm({ event, onSubmit, onSaved, initial, defaultName = '' }
       {!datesPhase && (
         <fieldset>
           <legend className="text-lg font-semibold">Waar wil je eten?</legend>
-          <p className="text-sm text-mist">Kies één restaurant, of "geen voorkeur".</p>
+          <p className="text-sm text-muted">Kies één restaurant, of "geen voorkeur".</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {[
               ...event.venues.map((v) => ({ id: v.id, label: v.name })),
@@ -191,11 +196,11 @@ export function VoteForm({ event, onSubmit, onSaved, initial, defaultName = '' }
       {datesPhase ? (
         <fieldset>
           <legend className="text-lg font-semibold">Wanneer kun je?</legend>
-          <p className="text-sm text-mist">
+          <p className="text-sm text-muted">
             Je mag meerdere datums beantwoorden. Niets kiezen telt niet mee.
           </p>
           {event.dateOptions.length === 0 ? (
-            <p className="mt-4 rounded-2xl border border-line p-4 text-mist">
+            <p className="mt-4 rounded-2xl border border-line p-4 text-muted">
               De datums worden zo toegevoegd. Kom later nog even terug.
             </p>
           ) : (
@@ -207,13 +212,13 @@ export function VoteForm({ event, onSubmit, onSaved, initial, defaultName = '' }
                     key={d.id}
                     role="radiogroup"
                     aria-label={`Beschikbaarheid ${p.long}`}
-                    className="rounded-2xl border border-line bg-ink p-4"
+                    className="rounded-2xl border border-line bg-card shadow-card p-4"
                   >
                     <p className="mb-3 flex items-baseline gap-3">
                       <span className="font-display text-4xl font-extrabold">{p.day}</span>
                       <span>
                         {capFirst(p.weekday)}{' '}
-                        <span className="text-mist">
+                        <span className="text-muted">
                           {p.month}
                           {d.startTime ? ` · ${d.startTime}` : ''}
                         </span>
@@ -247,11 +252,11 @@ export function VoteForm({ event, onSubmit, onSaved, initial, defaultName = '' }
       )}
 
       {!datesPhase && !editing && (
-        <details className="rounded-2xl border border-line bg-ink p-4">
+        <details className="rounded-2xl border border-line bg-card shadow-card p-4">
           <summary className="cursor-pointer font-semibold">
             Heb je zelf een restaurantidee? (optioneel)
           </summary>
-          <p className="mt-2 text-sm text-mist">
+          <p className="mt-2 text-sm text-muted">
             Dit is een suggestie. Het wordt niet automatisch een optie in deze poll; de beheerder
             beoordeelt het.
           </p>
@@ -308,7 +313,7 @@ export function VoteForm({ event, onSubmit, onSaved, initial, defaultName = '' }
                   ? 'Verstuur mijn beschikbaarheid'
                   : 'Verstuur mijn restaurantstem'}
         </button>
-        <p id="privacy-note" className="mt-4 max-w-xl text-sm text-mist">
+        <p id="privacy-note" className="mt-4 max-w-xl text-sm text-muted">
           Je naam en antwoorden zijn niet publiek: iedereen ziet alleen totalen. Je telt één keer
           mee per e-mailadres. Iemand met twee e-mailadressen kan in theorie twee keer stemmen; de
           beheerder kan dubbele inzendingen opruimen.

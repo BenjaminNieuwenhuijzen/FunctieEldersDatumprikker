@@ -149,14 +149,17 @@ export function VenuesAdmin() {
   return (
     <div className="space-y-6">
       <h2 className="text-2xl">Restaurantcatalogus</h2>
-      <p className="max-w-2xl text-mist">
+      <p className="max-w-2xl text-muted">
         Vul alleen gegevens in die je hebt gecontroleerd. Een omschrijving, prijsklasse of link
         verschijnt publiek op de restaurantkaart.
       </p>
       {venues.data.map((v) => (
-        <details key={v.id} className="rounded-3xl border border-line bg-ink p-5 sm:p-6">
+        <details
+          key={v.id}
+          className="rounded-3xl border border-line bg-card shadow-card p-5 sm:p-6"
+        >
           <summary className="cursor-pointer text-xl font-semibold">
-            {v.name} <span className="text-base font-normal text-mist">· {v.city}</span>
+            {v.name} <span className="text-base font-normal text-muted">· {v.city}</span>
             {v.verified_at && <span className="chip ml-3">gecontroleerd</span>}
           </summary>
           <div className="mt-5">

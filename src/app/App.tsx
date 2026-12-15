@@ -43,7 +43,7 @@ export function App() {
           main?.setAttribute('tabindex', '-1');
           main?.focus();
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-coral focus:px-4 focus:py-2 focus:text-night"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-coral focus:px-4 focus:py-2 focus:text-white"
       >
         Naar inhoud
       </a>
@@ -55,14 +55,14 @@ export function App() {
           Functie<span className="text-coral"> Elders</span>
         </NavLink>
         <nav aria-label="Hoofdmenu">
-          <ul className="-mx-2 flex sm:mx-0 sm:gap-3">
+          <ul className="-mx-3 flex sm:mx-0 sm:gap-1">
             {nav.map((n) => (
               <li key={n.to}>
                 <NavLink
                   to={n.to}
                   end={n.end}
                   className={({ isActive }) =>
-                    `inline-flex min-h-11 items-center rounded-full px-2 text-sm sm:px-3 sm:text-base ${isActive ? 'text-coral' : 'text-mist hover:text-paper'}`
+                    `inline-flex min-h-11 items-center rounded-full px-3 text-sm font-bold transition-colors sm:px-4 sm:text-base ${isActive ? 'bg-sun-soft text-navy' : 'text-muted hover:bg-wash hover:text-navy'}`
                   }
                 >
                   {n.label}
@@ -83,7 +83,7 @@ export function App() {
         <Route path="/design" element={<DesignSystem />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <footer className="mx-auto mt-24 max-w-6xl border-t border-line px-5 py-8 text-sm text-mist">
+      <footer className="mx-auto mt-24 max-w-6xl border-t border-line px-5 py-8 text-sm text-muted">
         <p>
           Functie Elders · geen cookies, geen tracking · bij etentjes zijn namen en antwoorden nooit
           publiek; bij een losse prikker ziet iedereen met de link ze wel.{' '}
