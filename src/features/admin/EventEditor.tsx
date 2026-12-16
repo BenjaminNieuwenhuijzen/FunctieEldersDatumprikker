@@ -8,7 +8,7 @@ import { STATUS_LABEL } from './EventsAdmin';
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-3xl border border-line bg-ink p-5 sm:p-8">
+    <section className="rounded-3xl border border-line bg-card shadow-card p-5 sm:p-8">
       <h3 className="text-2xl">{title}</h3>
       <div className="mt-5">{children}</div>
     </section>
@@ -123,7 +123,7 @@ export function EventEditor({ event, onChanged }: { event: AdminEvent; onChanged
         {event.dates_open ? (
           <div>
             <p>
-              Datumprikker staat <strong className="text-yes">open</strong> voor{' '}
+              Datumprikker staat <strong className="text-yes-ink">open</strong> voor{' '}
               <strong>{venues.find((v) => v.id === event.decided_venue_id)?.name ?? '—'}</strong>.
             </p>
             <button
@@ -160,7 +160,7 @@ export function EventEditor({ event, onChanged }: { event: AdminEvent; onChanged
               );
             }}
           >
-            <p className="text-mist">
+            <p className="text-muted">
               De datumprikker zit op slot. Kies het restaurant (zie de uitslag hieronder) en zet
               daarna de datumprikker open.
             </p>
@@ -196,7 +196,7 @@ export function EventEditor({ event, onChanged }: { event: AdminEvent; onChanged
 
       <Panel title="Restaurants in de stemming">
         <VenueToggles eventId={event.id} venues={venues} selected={selected} onChanged={reload} />
-        <p className="mt-3 text-sm text-mist">"Geen voorkeur" staat er altijd automatisch bij.</p>
+        <p className="mt-3 text-sm text-muted">"Geen voorkeur" staat er altijd automatisch bij.</p>
         {exclusions.length > 0 && (
           <div className="mt-5">
             <p className="text-sm font-semibold">Bewust uitgesloten voor dit etentje</p>
@@ -259,7 +259,7 @@ function DatesPanel({
   return (
     <Panel title="Datumopties">
       {dates.length === 0 ? (
-        <p className="text-mist">Nog geen datums. Voeg hieronder de eerste toe.</p>
+        <p className="text-muted">Nog geen datums. Voeg hieronder de eerste toe.</p>
       ) : (
         <ul className="space-y-2">
           {dates.map((d) => (
@@ -273,7 +273,7 @@ function DatesPanel({
                   localDate: d.local_date,
                   startTime: d.start_time?.slice(0, 5),
                 })}
-                {d.label && <span className="text-mist"> · {d.label}</span>}
+                {d.label && <span className="text-muted"> · {d.label}</span>}
               </span>
               <button
                 type="button"
@@ -358,7 +358,7 @@ function VenueToggles({
                   }
                 />
                 <span>
-                  {v.name} <span className="text-mist">· {v.city}</span>
+                  {v.name} <span className="text-muted">· {v.city}</span>
                 </span>
               </label>
             </li>
@@ -406,8 +406,8 @@ function CompleteForm({
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      <p className="text-mist">
-        Vul in waar en wanneer jullie <strong className="text-paper">werkelijk</strong> hebben
+      <p className="text-muted">
+        Vul in waar en wanneer jullie <strong className="text-navy">werkelijk</strong> hebben
         gegeten. Dit wordt niet afgeleid uit de stemming.
       </p>
       <div className="grid gap-3 sm:grid-cols-3">

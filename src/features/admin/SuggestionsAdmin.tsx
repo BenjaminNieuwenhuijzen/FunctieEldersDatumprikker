@@ -23,7 +23,7 @@ export function SuggestionsAdmin() {
   return (
     <div>
       <h2 className="text-2xl">Restaurantideeën</h2>
-      <p className="mt-2 max-w-2xl text-mist">
+      <p className="mt-2 max-w-2xl text-muted">
         Ideeën van deelnemers. Ze zijn pas publiek na goedkeuring en worden nooit automatisch een
         optie in een lopende stemming. Voeg een goedgekeurd idee zelf toe aan de catalogus.
       </p>
@@ -42,17 +42,17 @@ export function SuggestionsAdmin() {
       </div>
       <ActionError error={error} />
       {rows.length === 0 ? (
-        <p className="mt-8 text-mist">Niets in deze lijst.</p>
+        <p className="mt-8 text-muted">Niets in deze lijst.</p>
       ) : (
         <ul className="mt-6 space-y-3">
           {rows.map((s) => (
-            <li key={s.id} className="rounded-2xl border border-line bg-ink p-5">
+            <li key={s.id} className="rounded-2xl border border-line bg-card shadow-card p-5">
               <p className="flex flex-wrap items-baseline gap-x-3">
                 <span className="text-xl font-semibold">{s.suggested_name}</span>
                 <span className="chip">{LABEL[s.status]}</span>
               </p>
               {s.reason && <p className="mt-2">{s.reason}</p>}
-              <p className="mt-2 text-sm text-mist">
+              <p className="mt-2 text-sm text-muted">
                 {s.submitted_by_label ? `Door ${s.submitted_by_label} · ` : ''}
                 {new Date(s.created_at).toLocaleDateString('nl-NL', {
                   timeZone: 'Europe/Amsterdam',

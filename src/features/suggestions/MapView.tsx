@@ -48,10 +48,10 @@ export default function MapView({
       scrollWheelZoom: false,
       zoomAnimation: !reducedMotion(),
     });
-    // OSM-standaardtegels (geen sleutel nodig); donker gemaakt via CSS (.fe-dark-tiles).
+    // OSM-standaardtegels (geen sleutel nodig); iets warmer gemaakt via CSS (.fe-tiles).
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      className: 'fe-dark-tiles',
+      className: 'fe-tiles',
       referrerPolicy: 'strict-origin-when-cross-origin',
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>-bijdragers',
@@ -77,7 +77,7 @@ export default function MapView({
       const s = KIND_STYLE[p.kind];
       const mk = L.circleMarker([p.lat, p.lon], {
         radius: p.kind === 'visited' ? 6 : 8,
-        color: '#0c1220',
+        color: '#14254a',
         weight: 2,
         fillColor: s.color,
         fillOpacity: 0.95,

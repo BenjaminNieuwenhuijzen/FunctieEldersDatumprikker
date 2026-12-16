@@ -22,13 +22,13 @@ function MyVote({
   const mine = useAsync(() => api.getMyVote(event.id), [event.id, email]);
   return (
     <div>
-      <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-mist">
+      <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
         <span>
-          Ingelogd als <strong className="text-paper">{email}</strong>
+          Ingelogd als <strong className="text-navy">{email}</strong>
         </span>
         <button
           type="button"
-          className="underline underline-offset-4 hover:text-paper"
+          className="underline underline-offset-4 hover:text-navy"
           onClick={() => void signOut()}
         >
           Uitloggen
@@ -81,26 +81,26 @@ function PhaseSteps({ event }: { event: PollEvent }) {
           key={s.n}
           aria-current={s.state === 'active' ? 'step' : undefined}
           className={`flex items-center gap-4 rounded-2xl border p-4 ${
-            s.state === 'active' ? 'border-coral bg-ink' : 'border-line'
+            s.state === 'active' ? 'border-coral bg-card shadow-card' : 'border-line'
           } ${s.state === 'locked' ? 'opacity-60' : ''}`}
         >
           <span
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-extrabold ${
               s.state === 'done'
-                ? 'bg-yes text-night'
+                ? 'bg-yes text-navy'
                 : s.state === 'active'
-                  ? 'bg-coral text-night'
-                  : 'border border-line text-mist'
+                  ? 'bg-coral text-white'
+                  : 'border border-line text-muted'
             }`}
             aria-hidden="true"
           >
             {s.state === 'done' ? '✓' : s.state === 'locked' ? '🔒' : s.n}
           </span>
           <span>
-            <span className="block font-semibold">
+            <span className="block font-bold">
               {s.n}. {s.title}
             </span>
-            <span className="text-sm text-mist">{s.sub}</span>
+            <span className="text-sm text-muted">{s.sub}</span>
           </span>
         </li>
       ))}
@@ -158,11 +158,11 @@ export function EventPage() {
         ) : session.session ? (
           <>
             {event.datesOpen && event.decidedVenue && (
-              <div className="mb-8 rounded-3xl border border-yes/60 bg-ink p-5 sm:p-6">
-                <p className="eyebrow text-yes">We gaan naar</p>
+              <div className="mb-8 rounded-3xl border border-yes bg-card shadow-card p-5 sm:p-6">
+                <p className="eyebrow text-yes-ink">We gaan naar</p>
                 <p className="mt-1 font-display text-3xl font-bold">{event.decidedVenue.name}</p>
                 {event.decidedVenue.description && (
-                  <p className="mt-2 max-w-2xl text-mist">{event.decidedVenue.description}</p>
+                  <p className="mt-2 max-w-2xl text-muted">{event.decidedVenue.description}</p>
                 )}
                 {event.decidedVenue.websiteUrl && (
                   <a

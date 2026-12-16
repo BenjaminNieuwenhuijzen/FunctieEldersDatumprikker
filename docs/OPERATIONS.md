@@ -89,7 +89,7 @@ Gedaan (12-10-2026): de vervallen Edge Functions `submit-vote` en `update-vote` 
 - **Geen Google-API:** sterren en reviews staan achter de knop "Google-reviews bekijken" (gewone
   Google Maps-link). Foto's zijn gestileerde keukenillustraties. Google Places kan later worden
   toegevoegd (vereist Google Cloud met betaalgegevens).
-- **Kaart:** Leaflet met OpenStreetMap-tegels (donker gemaakt met CSS). Geen sleutel nodig.
+- **Kaart:** Leaflet met OpenStreetMap-tegels (warm getint met CSS). Geen sleutel nodig.
 - **Tips van de beheerder:** toevoegen via SQL in `venue_suggestions` met `source = 'admin'`,
   `status = 'approved'` (zie migration `suggestion_votes`). Ideeën van deelnemers komen binnen als
   `pending` en worden goedgekeurd in `#/admin` → Suggesties.

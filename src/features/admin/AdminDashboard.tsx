@@ -32,11 +32,11 @@ export function AdminDashboard({ email }: { email: string }) {
             </button>
           ))}
         </div>
-        <p className="text-sm text-mist">
+        <p className="text-sm text-muted">
           {email} ·{' '}
           <button
             type="button"
-            className="underline underline-offset-4 hover:text-paper"
+            className="underline underline-offset-4 hover:text-navy"
             onClick={() => void signOut()}
           >
             Uitloggen

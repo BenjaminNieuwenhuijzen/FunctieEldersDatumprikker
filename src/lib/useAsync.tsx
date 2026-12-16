@@ -24,7 +24,7 @@ export function useAsync<T>(load: () => Promise<T>, deps: unknown[]): AsyncState
 
 export function Loading({ label = 'Laden…' }: { label?: string }) {
   return (
-    <p role="status" className="py-16 text-center text-mist">
+    <p role="status" className="py-16 text-center text-muted">
       {label}
     </p>
   );
@@ -32,7 +32,7 @@ export function Loading({ label = 'Laden…' }: { label?: string }) {
 
 export function ErrorNote({ message }: { message: string }) {
   return (
-    <p role="alert" className="rounded-2xl border border-coral/60 p-4 text-[#ff8f86]">
+    <p role="alert" className="rounded-2xl border border-error/50 p-4 text-error">
       {message}
     </p>
   );

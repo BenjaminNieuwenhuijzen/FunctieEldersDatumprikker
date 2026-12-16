@@ -75,9 +75,9 @@ function VoteButtons({
       className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors ${
         mine === v
           ? v === 1
-            ? 'border-yes bg-yes text-night'
-            : 'border-no bg-no text-night'
-          : 'border-line hover:border-mist'
+            ? 'border-yes bg-yes text-navy'
+            : 'border-no bg-no text-navy'
+          : 'border-line hover:border-muted'
       }`}
     >
       <span aria-hidden="true">{icon}</span> {label}
@@ -133,7 +133,7 @@ function PlaceCard(p: CardProps) {
             href={p.googleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-coral underline underline-offset-4"
+            className="font-semibold text-coral-deep underline underline-offset-4"
           >
             ★ Google-reviews bekijken ↗
           </a>
@@ -236,7 +236,7 @@ function SuggestForm({ onDone }: { onDone: () => void }) {
         </button>
         {msg && (
           <p
-            className={`mt-3 ${msg.ok ? 'text-yes' : 'error-text'}`}
+            className={`mt-3 ${msg.ok ? 'text-yes-ink' : 'error-text'}`}
             role={msg.ok ? 'status' : 'alert'}
           >
             {msg.text}
@@ -385,7 +385,7 @@ export function Discover() {
     <main id="main" className="mx-auto max-w-5xl px-5 pt-8">
       <p className="eyebrow">Ontdek · {season}</p>
       <h1 className="h-section mt-2 text-4xl">De volgende plek</h1>
-      <p className="mt-4 max-w-2xl text-mist">
+      <p className="mt-4 max-w-2xl text-muted">
         Ideeën van de groep en automatische suggesties, elke dag opnieuw berekend op basis van waar
         we al waren, de huidige kandidaten en het seizoen. Stem met 👍 of 👎: één stem per persoon
         per plek, los van de formele stemming voor een etentje.
@@ -405,7 +405,7 @@ export function Discover() {
               <MapView points={derived.points} focusId={focusId} />
             </Suspense>
             <ul
-              className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-mist"
+              className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted"
               aria-label="Legenda"
             >
               {Object.entries(KIND_STYLE).map(([k, s]) => (
@@ -426,11 +426,11 @@ export function Discover() {
               {showLogin ? (
                 <EmailGate intro="Bevestig je e-mailadres om te stemmen of een idee in te sturen. Je stemt één keer per plek." />
               ) : (
-                <p className="rounded-2xl border border-line p-4 text-mist">
+                <p className="rounded-2xl border border-line p-4 text-muted">
                   Wil je stemmen of een idee insturen?{' '}
                   <button
                     type="button"
-                    className="font-semibold text-paper underline underline-offset-4"
+                    className="font-semibold text-navy underline underline-offset-4"
                     onClick={() => setShowLogin(true)}
                   >
                     Log in met je e-mail
@@ -521,7 +521,7 @@ export function Discover() {
               <h2 id="auto-h" className="text-2xl">
                 Automatisch gevonden
               </h2>
-              <p className="mt-2 text-sm text-mist">
+              <p className="mt-2 text-sm text-muted">
                 Gerangschikt op: nieuw voor de groep, afwisseling met eerdere etentjes en de
                 kandidaten, het seizoen ({season.toLowerCase()}), bereikbaarheid en jullie stemmen.
               </p>
@@ -566,13 +566,13 @@ export function Discover() {
           )}
 
           <section
-            className="mt-14 rounded-3xl border border-line bg-ink p-5 sm:p-8"
+            className="mt-14 rounded-3xl border border-line bg-card shadow-card p-5 sm:p-8"
             aria-labelledby="idee-h"
           >
             <h2 id="idee-h" className="text-2xl">
               Zelf een idee?
             </h2>
-            <p className="mt-2 text-mist">
+            <p className="mt-2 text-muted">
               Ideeën verschijnen hier nadat de beheerder ze heeft bekeken.
             </p>
             <div className="mt-5">
@@ -586,7 +586,7 @@ export function Discover() {
             </div>
           </section>
 
-          <p className="mt-8 text-xs text-mist">
+          <p className="mt-8 text-xs text-muted">
             Restaurantgegevens: © OpenStreetMap-bijdragers (ODbL)
             {derived.meta.updatedAt &&
               `, bijgewerkt ${new Date(derived.meta.updatedAt).toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam', day: 'numeric', month: 'long' })}`}

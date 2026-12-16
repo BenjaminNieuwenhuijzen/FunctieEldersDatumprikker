@@ -71,7 +71,7 @@ export function AnswerForm({
   return (
     <form onSubmit={submit} noValidate className="grid gap-6">
       <div className="max-w-sm">
-        <label htmlFor="af-name" className="mb-1 block font-semibold">
+        <label htmlFor="af-name" className="mb-1 block font-bold">
           Je naam
         </label>
         <input
@@ -119,13 +119,13 @@ export function AnswerForm({
                 key={o.id}
                 role="radiogroup"
                 aria-label={`Beschikbaarheid ${p.long}${o.startTime ? `, ${o.startTime}` : ''}`}
-                className="rounded-2xl border border-line bg-ink p-4"
+                className="rounded-2xl border border-line bg-card shadow-card p-4"
               >
                 <p className="mb-3 flex items-baseline gap-3">
                   <span className="font-display text-4xl font-extrabold">{p.day}</span>
                   <span>
                     {capFirst(p.weekday)}{' '}
-                    <span className="text-mist">
+                    <span className="text-muted">
                       {p.month}
                       {o.startTime ? ` · ${o.startTime}` : ''}
                     </span>
@@ -162,8 +162,8 @@ export function AnswerForm({
       </fieldset>
 
       <div className="max-w-xl">
-        <label htmlFor="af-comment" className="mb-1 block font-semibold">
-          Opmerking <span className="font-normal text-mist">(optioneel)</span>
+        <label htmlFor="af-comment" className="mb-1 block font-bold">
+          Opmerking <span className="font-normal text-muted">(optioneel)</span>
         </label>
         <input
           id="af-comment"
@@ -196,7 +196,7 @@ export function AnswerForm({
             </button>
           )}
         </div>
-        <p className="mt-4 max-w-xl text-sm text-mist">
+        <p className="mt-4 max-w-xl text-sm text-muted">
           Je naam en antwoorden zijn zichtbaar voor iedereen met de link. Aanpassen kan later op dit
           apparaat.
         </p>

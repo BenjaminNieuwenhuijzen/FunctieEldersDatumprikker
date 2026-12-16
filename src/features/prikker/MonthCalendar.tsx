@@ -25,7 +25,10 @@ export function MonthCalendar({
       </p>
       <div className="mt-3 grid grid-cols-7 gap-1 text-center">
         {WEEKDAYS.map((d) => (
-          <span key={d.short} className="pb-1 text-xs uppercase tracking-wider text-mist">
+          <span
+            key={d.short}
+            className="pb-1 text-xs font-extrabold uppercase tracking-wider text-yes-ink"
+          >
             <span aria-hidden="true">{d.short}</span>
             <span className="sr-only">{d.long}</span>
           </span>

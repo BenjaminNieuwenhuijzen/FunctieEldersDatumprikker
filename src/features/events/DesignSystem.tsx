@@ -8,15 +8,16 @@ import { useState } from 'react';
 import type { PublicTally } from '../../lib/types';
 
 const swatches = [
-  ['night', '#0c1220', 'achtergrond'],
-  ['ink', '#131b2e', 'vlakken'],
-  ['line', '#2b3652', 'randen'],
-  ['paper', '#f3efe6', 'tekst'],
-  ['mist', '#a3acc2', 'secundair'],
-  ['coral', '#ff5a4d', 'accent'],
-  ['yes', '#5ed39b', 'ja'],
-  ['maybe', '#f2b84b', 'misschien'],
-  ['no', '#c98a93', 'nee'],
+  ['cream', '#fff9ec', 'achtergrond'],
+  ['card', '#ffffff', 'kaarten'],
+  ['wash', '#f6eedb', 'zachte vlakken'],
+  ['navy', '#14254a', 'tekst'],
+  ['muted', '#56617e', 'secundair'],
+  ['coral', '#d93a1e', 'hoofdkleur'],
+  ['sun', '#ffcf3f', 'krabbels'],
+  ['yes', '#2fa862', 'ja'],
+  ['maybe', '#e9b21c', 'misschien'],
+  ['no', '#e86c8e', 'nee'],
 ] as const;
 
 export function DesignSystem() {
@@ -27,8 +28,8 @@ export function DesignSystem() {
     <main id="main" className="mx-auto max-w-6xl px-5 pt-8">
       <p className="eyebrow">Design system</p>
       <h1 className="h-section mt-2 text-5xl">Kleur, type, componenten</h1>
-      <p className="mt-4 max-w-xl text-mist">
-        Alles op deze pagina is <strong className="text-paper">voorbeeld</strong>. De datums en
+      <p className="mt-4 max-w-xl text-muted">
+        Alles op deze pagina is <strong className="text-navy">voorbeeld</strong>. De datums en
         stemmen zijn verzonnen demo-data, niet de echte poll.
       </p>
 
@@ -36,12 +37,12 @@ export function DesignSystem() {
         <h2 id="ds-colors" className="text-2xl">
           Kleuren
         </h2>
-        <ul className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-9">
+        <ul className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-10">
           {swatches.map(([name, hex, use]) => (
             <li key={name}>
               <div className="h-16 rounded-xl border border-line" style={{ background: hex }} />
               <p className="mt-2 text-sm font-semibold">{name}</p>
-              <p className="text-xs text-mist">
+              <p className="text-xs text-muted">
                 {hex} · {use}
               </p>
             </li>
@@ -54,7 +55,9 @@ export function DesignSystem() {
           Typografie
         </h2>
         <p className="h-display mt-5">Display</p>
-        <p className="mt-4 text-xl">Body: Instrument Sans. Rustig, goed leesbaar op de telefoon.</p>
+        <p className="mt-4 text-xl">
+          Koppen: Fredoka. Tekst: Nunito. Rond en vriendelijk, goed leesbaar op de telefoon.
+        </p>
         <p className="eyebrow mt-4">Eyebrow-label</p>
       </section>
 
@@ -92,7 +95,7 @@ export function DesignSystem() {
         <h2 id="ds-s2" className="text-2xl">
           Scherm 2 · Stemmen (demo)
         </h2>
-        <p className="mb-5 mt-2 text-mist">Werkt echt in je browser, maar slaat niets op.</p>
+        <p className="mb-5 mt-2 text-muted">Werkt echt in je browser, maar slaat niets op.</p>
         <VoteForm
           event={demo.event}
           onSubmit={(p) => demo.submitVote(demo.event.id, p)}

@@ -59,19 +59,19 @@ export function EmailGate({ intro }: { intro?: string }) {
   }
 
   return (
-    <div className="rounded-3xl border border-line bg-ink p-6 sm:p-10">
+    <div className="rounded-3xl border border-line bg-card shadow-card p-6 sm:p-10">
       {step === 'email' ? (
         <form onSubmit={sendCode} noValidate className="space-y-5">
           <div>
             <p className="eyebrow">Stap 1 van 2</p>
             <h2 className="mt-2 text-3xl">Bevestig je e-mailadres</h2>
-            <p className="mt-3 max-w-xl text-mist">
+            <p className="mt-3 max-w-xl text-muted">
               {intro ??
                 'Je krijgt een inlogmail. Zo telt iedereen één keer mee en kun je later je antwoord aanpassen.'}
             </p>
           </div>
           <div>
-            <label htmlFor="eg-email" className="block font-semibold">
+            <label htmlFor="eg-email" className="block font-bold">
               E-mailadres
             </label>
             <input
@@ -95,7 +95,7 @@ export function EmailGate({ intro }: { intro?: string }) {
           <button className="btn btn-primary" disabled={busy}>
             {busy ? 'Mail versturen…' : 'Stuur mij een inlogmail'}
           </button>
-          <p className="max-w-xl text-sm text-mist">
+          <p className="max-w-xl text-sm text-muted">
             Je e-mailadres is nooit publiek en wordt alleen gebruikt om in te loggen. Alleen de
             beheerder kan het zien, bijvoorbeeld om dubbele inzendingen op te ruimen.
           </p>
@@ -105,14 +105,14 @@ export function EmailGate({ intro }: { intro?: string }) {
           <div>
             <p className="eyebrow">Stap 2 van 2</p>
             <h2 className="mt-2 text-3xl">Check je mail</h2>
-            <p className="mt-3 max-w-xl text-mist" aria-live="polite">
-              We hebben een mail gestuurd naar <strong className="text-paper">{email}</strong>. Klik
+            <p className="mt-3 max-w-xl text-muted" aria-live="polite">
+              We hebben een mail gestuurd naar <strong className="text-navy">{email}</strong>. Klik
               op de link in die mail, of vul hieronder de code in als de mail een code bevat. Geen
               mail? Kijk ook in je spam.
             </p>
           </div>
           <div>
-            <label htmlFor="eg-code" className="block font-semibold">
+            <label htmlFor="eg-code" className="block font-bold">
               Code (als je die hebt gekregen)
             </label>
             <input

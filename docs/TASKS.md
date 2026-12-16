@@ -31,7 +31,8 @@ Legenda: ✅ klaar en getest · 🧪 gebouwd, nog niet end-to-end getest · ⏳ 
 - ✅ Migration `20261214100000_quick_polls.sql` toegepast op het Supabase-project (14-12-2026)
 - ✅ 48 database-tests (`quick_polls.sql`) geslaagd op het project; aanmaken → invullen → wijzigen →
   datum kiezen → verwijderen ook via de publieke API getest; browsertest van de hele stroom lokaal
-- ⏳ Samenvoegen naar `main`, zodat GitHub Pages de nieuwe pagina's publiceert
+- ✅ Samengevoegd naar `main` en gepubliceerd op GitHub Pages (14-12-2026)
+- ✅ Nieuwe lichte vormgeving ("Zonnig papier") samengevoegd naar `main` (16-12-2026)
 
 ## Fase D — Aanbevelingen · Fase E — Afwerking
 

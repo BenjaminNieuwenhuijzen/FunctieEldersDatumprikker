@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { capFirst, formatDateParts } from '../../lib/format';
 import { addMonths, todayIso, type YearMonth } from './calendar';
+import { CalendarSticker, Rays, Sparkle } from '../../components/doodles';
 import { MonthCalendar } from './MonthCalendar';
 import { prikkerApi } from './prikkerApi';
 import { prikkerStore } from './storage';
@@ -75,12 +76,21 @@ export function NewPrikker() {
 
   return (
     <main id="main" className="mx-auto max-w-4xl px-5">
-      <section className="reveal pb-10 pt-10 sm:pt-16">
+      <section className="reveal relative pb-10 pt-10 sm:pt-16">
+        <div className="pointer-events-none absolute right-0 top-8 hidden select-none sm:block">
+          <CalendarSticker className="wiggle h-32 w-32 lg:h-36 lg:w-36" />
+          <Sparkle className="absolute -left-8 top-0 h-7 w-7" />
+          <Sparkle className="absolute -bottom-4 right-2 h-5 w-5" />
+        </div>
         <p className="eyebrow">Datumprikker · zonder inloggen</p>
         <h1 className="font-display mt-4 text-5xl font-extrabold tracking-tight sm:text-7xl">
-          Prik een <span className="text-coral">datum.</span>
+          Prik een{' '}
+          <span className="relative inline-block text-coral">
+            datum.
+            <Rays className="absolute -right-9 -top-3 h-9 w-9 sm:-right-14 sm:-top-5 sm:h-14 sm:w-14" />
+          </span>
         </h1>
-        <p className="mt-5 max-w-xl text-lg text-mist">
+        <p className="mt-5 max-w-xl text-lg text-muted">
           Kies een paar datums, deel de link en zie in één oogopslag wie wanneer kan. Niemand hoeft
           een account te maken.
         </p>
@@ -89,10 +99,10 @@ export function NewPrikker() {
       <form onSubmit={submit} noValidate className="grid gap-12">
         <fieldset className="grid gap-5">
           <legend className="h-section mb-5">
-            <span className="text-line">1.</span> Waar gaat het om?
+            <span className="text-coral">1.</span> Waar gaat het om?
           </legend>
           <div>
-            <label htmlFor="np-title" className="mb-1 block font-semibold">
+            <label htmlFor="np-title" className="mb-1 block font-bold">
               Titel
             </label>
             <input
@@ -116,8 +126,8 @@ export function NewPrikker() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="np-location" className="mb-1 block font-semibold">
-                Locatie <span className="font-normal text-mist">(optioneel)</span>
+              <label htmlFor="np-location" className="mb-1 block font-bold">
+                Locatie <span className="font-normal text-muted">(optioneel)</span>
               </label>
               <input
                 id="np-location"
@@ -129,8 +139,8 @@ export function NewPrikker() {
               />
             </div>
             <div>
-              <label htmlFor="np-description" className="mb-1 block font-semibold">
-                Toelichting <span className="font-normal text-mist">(optioneel)</span>
+              <label htmlFor="np-description" className="mb-1 block font-bold">
+                Toelichting <span className="font-normal text-muted">(optioneel)</span>
               </label>
               <input
                 id="np-description"
@@ -146,16 +156,16 @@ export function NewPrikker() {
 
         <fieldset>
           <legend className="h-section">
-            <span className="text-line">2.</span> Welke datums?
+            <span className="text-coral">2.</span> Welke datums?
           </legend>
-          <p className="mt-2 text-mist">
+          <p className="mt-2 text-muted">
             Tik op alle dagen die zouden kunnen. Nog een keer tikken haalt een dag weg.
           </p>
 
           <div
             id="np-dates"
             tabIndex={-1}
-            className="mt-6 rounded-3xl border border-line bg-ink p-4 sm:p-6"
+            className="mt-6 rounded-3xl border border-line bg-card shadow-card p-4 sm:p-6"
             aria-describedby={errors.dates ? 'np-dates-err' : undefined}
           >
             <div className="mb-4 flex items-center justify-between gap-3">
@@ -168,7 +178,7 @@ export function NewPrikker() {
                 <span aria-hidden="true">←</span>
                 <span className="sr-only sm:not-sr-only">Vorige</span>
               </button>
-              <p className="text-sm text-mist" role="status">
+              <p className="text-sm text-muted" role="status">
                 {dates.length === 0
                   ? 'Nog geen datums gekozen'
                   : `${dates.length} ${dates.length === 1 ? 'datum' : 'datums'} gekozen`}
@@ -210,7 +220,7 @@ export function NewPrikker() {
             <div className="mt-6">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <h3 className="text-xl">Gekozen datums</h3>
-                <label className="flex items-center gap-3 text-sm text-mist">
+                <label className="flex items-center gap-3 text-sm text-muted">
                   Zelfde starttijd voor alles
                   <input
                     type="time"
@@ -226,7 +236,7 @@ export function NewPrikker() {
                   return (
                     <li
                       key={date}
-                      className="flex items-center gap-3 rounded-2xl border border-line bg-ink py-2 pl-4 pr-2"
+                      className="flex items-center gap-3 rounded-2xl border border-line bg-card shadow-card py-2 pl-4 pr-2"
                     >
                       <span className="flex-1">
                         <span className="sm:hidden">{capFirst(formatDateParts(date).short)}</span>
@@ -251,7 +261,7 @@ export function NewPrikker() {
                   );
                 })}
               </ul>
-              <p className="mt-2 text-sm text-mist">
+              <p className="mt-2 text-sm text-muted">
                 Een starttijd is optioneel; laat hem leeg voor de hele dag.
               </p>
             </div>
@@ -267,7 +277,7 @@ export function NewPrikker() {
           <button className="btn btn-primary px-8 text-lg" disabled={sending}>
             {sending ? 'Aanmaken…' : 'Maak prikker en krijg de link'}
           </button>
-          <p className="mt-4 max-w-xl text-sm text-mist">
+          <p className="mt-4 max-w-xl text-sm text-muted">
             Iedereen met de link ziet de namen en antwoorden. Deel hem dus alleen met de groep.
             Beheren (sluiten, datum kiezen, verwijderen) kan op dit apparaat.
           </p>
@@ -285,7 +295,7 @@ export function NewPrikker() {
               <li key={p.slug}>
                 <Link
                   to={`/p/${p.slug}`}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-ink px-5 py-4 hover:border-paper"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-card shadow-card px-5 py-4 hover:border-navy"
                 >
                   <span className="font-semibold">{p.title || 'Prikker'}</span>
                   <span className="chip shrink-0">{p.adminToken ? 'Organisator' : 'Ingevuld'}</span>

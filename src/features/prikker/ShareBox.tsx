@@ -73,10 +73,12 @@ export function ShareBox({
   return (
     <section
       aria-label="Deel deze prikker"
-      className={`rounded-3xl border bg-ink p-5 sm:p-7 ${highlight ? 'border-coral' : 'border-line'}`}
+      className={`rounded-3xl border bg-card shadow-card p-5 sm:p-7 ${highlight ? 'border-coral' : 'border-line'}`}
     >
       <h2 className="text-2xl">{heading}</h2>
-      <p className="mt-1 text-mist">Iedereen met deze link kan invullen en ziet wie wanneer kan.</p>
+      <p className="mt-1 text-muted">
+        Iedereen met deze link kan invullen en ziet wie wanneer kan.
+      </p>
       <input
         className="field mt-4 font-mono text-sm"
         readOnly

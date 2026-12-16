@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Sparkle } from '../../components/doodles';
 import { EmptyState } from '../../components/ui';
 import { describeDate } from '../../lib/format';
 import { ErrorNote, Loading } from '../../lib/useAsync';
@@ -171,11 +172,13 @@ function PrikkerView({ slug }: { slug: string }) {
 
   return (
     <main id="main" className="mx-auto max-w-4xl px-5">
-      <section className="reveal pb-8 pt-10 sm:pt-16">
+      <section className="reveal relative pb-8 pt-10 sm:pt-16">
+        <Sparkle className="pointer-events-none absolute right-2 top-10 hidden h-9 w-9 sm:block" />
+        <Sparkle className="pointer-events-none absolute right-14 top-24 hidden h-5 w-5 sm:block" />
         <p className="eyebrow flex flex-wrap items-center gap-3">
           Datumprikker
           <span
-            className={`chip normal-case tracking-normal ${poll.closed ? '' : 'border-yes/70 text-yes'}`}
+            className={`chip normal-case tracking-normal ${poll.closed ? '' : 'border-yes text-yes-ink'}`}
           >
             {chosen ? 'Datum gekozen' : poll.closed ? 'Gesloten' : 'Open'}
           </span>
@@ -185,11 +188,13 @@ function PrikkerView({ slug }: { slug: string }) {
         </h1>
         {poll.location && (
           <p className="mt-4 text-lg">
-            <span className="text-mist">Locatie:</span> {poll.location}
+            <span className="text-muted">Locatie:</span> {poll.location}
           </p>
         )}
         {poll.description && (
-          <p className="mt-2 max-w-2xl whitespace-pre-line text-lg text-mist">{poll.description}</p>
+          <p className="mt-2 max-w-2xl whitespace-pre-line text-lg text-muted">
+            {poll.description}
+          </p>
         )}
       </section>
 
@@ -206,19 +211,19 @@ function PrikkerView({ slug }: { slug: string }) {
         {chosen && (
           <section
             aria-label="Gekozen datum"
-            className="rounded-3xl border border-coral bg-ink p-6 sm:p-8"
+            className="rounded-3xl border border-coral bg-card shadow-card p-6 sm:p-8"
           >
             <p className="eyebrow">De datum is geprikt</p>
             <p className="font-display mt-2 text-3xl font-extrabold sm:text-5xl">
               {describeDate(chosen)}
             </p>
-            {poll.location && <p className="mt-2 text-mist">{poll.location}</p>}
+            {poll.location && <p className="mt-2 text-muted">{poll.location}</p>}
           </section>
         )}
 
         <div aria-live="polite">
           {notice && (
-            <p role="status" className="rounded-2xl border border-yes/70 px-4 py-3 text-yes">
+            <p role="status" className="rounded-2xl border border-yes px-4 py-3 text-yes-ink">
               {notice}
             </p>
           )}
@@ -246,7 +251,7 @@ function PrikkerView({ slug }: { slug: string }) {
           <h2 id="overview-h" className="h-section">
             Wie kan wanneer?
           </h2>
-          <p className="mb-6 mt-2 text-mist">
+          <p className="mb-6 mt-2 text-muted">
             {poll.responses.length === 0
               ? 'Nog niemand heeft gereageerd.'
               : `${poll.responses.length} ${poll.responses.length === 1 ? 'reactie' : 'reacties'} tot nu toe.`}
@@ -284,7 +289,7 @@ function PrikkerView({ slug }: { slug: string }) {
             <h2 id="manage-h" className="text-2xl">
               Beheer
             </h2>
-            <p className="mt-1 text-mist">
+            <p className="mt-1 text-muted">
               Jij bent de organisator op dit apparaat. Kies hierboven een datum om hem vast te
               leggen, of sluit de prikker als niemand meer hoeft te reageren.
             </p>
@@ -321,7 +326,7 @@ function PrikkerView({ slug }: { slug: string }) {
               <CopyButton text={prikkerUrl(slug, adminToken)} label="Kopieer beheerlink" />
               <button
                 type="button"
-                className="btn hover:border-coral hover:text-coral"
+                className="btn hover:border-coral hover:text-coral-deep"
                 disabled={busy}
                 onClick={() => {
                   if (!window.confirm('Deze prikker en alle reacties definitief verwijderen?'))
@@ -344,7 +349,7 @@ function PrikkerView({ slug }: { slug: string }) {
                 Prikker verwijderen
               </button>
             </div>
-            <p className="mt-3 text-sm text-mist">
+            <p className="mt-3 text-sm text-muted">
               Met de beheerlink kun je ook op een ander apparaat beheren. Deel die link niet met de
               groep.
             </p>
